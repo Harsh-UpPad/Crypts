@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <string.h>
-#include <sodium.h>
-#include "functions.h"
+#include <../libsodium/include/sodium.h>
+#include "functions/help/help.h"
+#include "functions/init/init.h"
+#include "functions/keys/keys.h"
 
 int match_cmds(int argc, char *argv[]) {
     if (argc < 2) {
@@ -9,9 +11,17 @@ int match_cmds(int argc, char *argv[]) {
     }
 
     if (strcmp(argv[1], "help") == 0) {
+        if (argc != 2) {
+            fprintf(stderr, "Usage: crypts help\n");
+            return 1;
+        }
         return help();
     }
     else if (strcmp(argv[1], "init") == 0) {
+        if (argc != 2) {
+            fprintf(stderr, "Usage: crypts init\n");
+            return 1;
+        }
         return (init_dir() == 0) ? fill_dir() : 1;
     }
     else if (strcmp(argv[1], "key") == 0) {
