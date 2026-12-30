@@ -1,0 +1,4 @@
+.vscode/
+.crypts/
+libsodium-26.dll
+crypts.exe
