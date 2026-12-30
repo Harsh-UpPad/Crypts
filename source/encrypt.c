@@ -1,5 +1,6 @@
-#include <stdio.h>
 #include <sodium.h>
+#include <stdio.h>
+#include "encrypt.h"
 
 #define KEY_LEN crypto_secretstream_xchacha20poly1305_KEYBYTES
 

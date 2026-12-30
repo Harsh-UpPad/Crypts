@@ -4,7 +4,8 @@
 #include <string.h>
 #include <errno.h>
 #include <dirent.h>
-#include "encrypt.c"
+#include "functions.h"
+#include "encrypt.h"
 
 #ifdef _WIN32
   #include <direct.h>
